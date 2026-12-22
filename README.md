@@ -11,7 +11,13 @@ npm install
 npm start
 ```
 
-From the repository root in a second terminal, start the server:
+If the frontend's `npm start` fails with `ERR_OSSL_EVP_UNSUPPORTED` on Node.js with OpenSSL 3, the locked Webpack 4.44.2 needs the legacy provider. In a POSIX-compatible shell, retry from the repository root with this temporary workaround for the frontend command only:
+
+```sh
+NODE_OPTIONS=--openssl-legacy-provider npm start
+```
+
+In a second terminal, set `CLIENT_ID`, `CLIENT_SECRET`, and `REDIRECT_URI` in the server process environment. Keep `CLIENT_SECRET` out of frontend code and Git. From the repository root, start the server:
 
 ```sh
 cd server
@@ -19,7 +25,7 @@ npm install
 npm start
 ```
 
-The frontend opens at [http://localhost:3000](http://localhost:3000) and calls the server at `http://localhost:3001`. The server reads `CLIENT_ID`, `CLIENT_SECRET`, and `REDIRECT_URI` from its environment; it loads `server/.env` when started from `server/`. Keep the client secret on the server and out of Git.
+The frontend opens at [http://localhost:3000](http://localhost:3000) and calls the server at `http://localhost:3001`.
 
 ## Sign-in limitation
 
